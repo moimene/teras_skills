@@ -44,6 +44,11 @@ Genera teasers ejecutivos de oportunidades inmobiliarias (oficinas, living, log�
    Salida: PNGs en `assets/charts/`. Reemplaza con datos reales si los tienes.
 6) QA: pedir al agente que renderice o revise el PDF final (alineación, cortes, fuentes).
 
+### Casos rápidos por plataforma
+- **Claude Code**: Adjunta `SKILL.md`, `outline*.md`, `datos-requeridos.md` y `teaser-template.pptx` al thread. Prompt: “Sigue SKILL, usa outline-es, paleta TERAS, edita el PPTX adjunto con estos datos [inputs] y dame PDF + changelog”. Permite ejecución de `python3 scripts/build_template.py` si quieres regenerar desde cero.
+- **Codex (desktop/CLI)**: Añade la carpeta a tu ruta de skills, referencia paths absolutos y ejecuta los scripts directamente. Ejemplo comando: `python3 /ruta/skills/presentaciones-ejecutivas-inmobiliario/scripts/build_template.py`.
+- **Flujo n8n**: Crea un workflow con nodos: (1) HTTP/Webhook recibe payload del deal; (2) Code node Python/JS que escribe `inputs.json`; (3) Command node ejecuta `python3 scripts/build_template.py`; (4) Otro Code node rellena placeholders en el PPTX (usando `python-pptx`) con los datos del payload; (5) Command node exporta a PDF (LibreOffice headless o `unoconv`); (6) Email/Slack node envía el PDF. Monta el repositorio en el contenedor n8n y usa rutas absolutas a `scripts/` y `assets/`.
+
 ### Notas específicas por agente
 - **Codex (CLI / desktop)**: menciona la ruta absoluta al skill y ejecuta los scripts directamente. Si usas automations, añade este folder como CWD.
 - **Claude Code / Cursor / VSCode Agents**: adjunta los archivos clave al thread y autoriza ejecución de los scripts; indica que `teaser-template.pptx` es el archivo a editar.
