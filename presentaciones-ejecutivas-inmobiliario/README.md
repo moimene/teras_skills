@@ -1,17 +1,17 @@
-# Presentaciones Ejecutivas Inmobiliario (Bolivia-style teaser)
+# Presentaciones Ejecutivas Inmobiliario (estructura 5 slides, estilo TERAS)
 
 Guía completa para usar esta skill en agentes (Codex, Claude Code, otros) y en chatbots estándar (ChatGPT, Gemini, etc.) maximizando el contexto sin depender de orquestación agéntica.
 
 ## 1) Qué hace
-Genera teasers ejecutivos de oportunidades inmobiliarias (oficinas, living, logístico, hotelero) en 5–8 diapositivas: portada, resumen ejecutivo, market update, comparable, contacto/disclaimer, con tabla de highlights, gráficos y look & feel estilo Bolivia.
+Genera teasers ejecutivos de oportunidades inmobiliarias (oficinas, living, logístico, hotelero) en 5–8 diapositivas: portada, resumen ejecutivo, market update, comparable, contacto/disclaimer, con tabla de highlights, gráficos y look & feel **TERAS** (Black/Red/Grey, tipografías Matter / Messina Serif). Mantiene la estructura compacta inspirada en Bolivia, pero con la identidad visual TERAS.
 
 ## 2) Contenido del skill
 - `SKILL.md`: instrucciones operativas, flujo y estilo visual.
 - `agents/openai.yaml`: metadatos UI (Codex/OpenAI chips).
 - `references/outline.md` (ES) y `references/outline-en.md` (EN): storyboard slide a slide.
 - `references/datos-requeridos.md`: checklist de insumos y formato de la tabla de highlights.
-- `assets/modelo-bolivia.pdf`: teaser de referencia para diseño y tono.
-- `assets/teaser-template.pptx`: plantilla PPTX base de 5 slides con placeholders.
+- `assets/modelo-bolivia.pdf`: teaser de referencia para narrativa/estructura.
+- `assets/teaser-template.pptx`: plantilla PPTX base de 5 slides con placeholders en paleta TERAS (bordes 0, Matter/Messina fallback Verdana/Georgia).
 - `assets/charts/sample_takeup_vacancy.png`, `assets/charts/sample_absorption_grade.png`: gráficos de ejemplo/placeholder.
 - `scripts/build_template.py`: genera/actualiza la plantilla PPTX.
 - `scripts/generate_charts.py`: crea gráficos PNG rápidos para placeholders.
@@ -30,7 +30,7 @@ Genera teasers ejecutivos de oportunidades inmobiliarias (oficinas, living, log�
    - Visual: `assets/modelo-bolivia.pdf` (renderizar o revisar) y/o `assets/teaser-template.pptx`.
 3) Pide al agente seguir `SKILL.md` y el outline elegido (ES/EN). Ejemplo prompt corto:
    ```
-   Usa el skill presentaciones-ejecutivas-inmobiliario. Sigue outline-es, respeta estilo Bolivia, y llena con estos datos: [inputs]. Actualiza la plantilla PPTX y exporta PDF.
+   Usa el skill presentaciones-ejecutivas-inmobiliario. Sigue outline-es, respeta estilo TERAS (Black/Red/Grey, tipografías Matter/Messina, bordes 0), y llena con estos datos: [inputs]. Actualiza la plantilla PPTX y exporta PDF.
    ```
 4) Generar plantilla o refrescarla:
    ```bash
@@ -58,7 +58,7 @@ Objetivo: dar suficiente contexto sin sobrecargar tokens.
    - Si el chatbot admite archivos, adjunta `assets/teaser-template.pptx` para que entienda estructura/placeholder.
 2) Prompt sugerido (ajusta idioma):
    ```
-   Actúa como diseñador de teasers inmobiliarios. Usa este outline [pega outline] y esta checklist [pega checklist]. Rellena la plantilla adjunta manteniendo el estilo Bolivia (azul marino + acento naranja, tipografía sans). Datos del deal: [datos]. Devuélveme: (1) bullets finales por slide, (2) tabla de highlights, (3) texto del disclaimer, (4) instrucciones para actualizar el PPTX adjunto.
+   Actúa como diseñador TERAS. Usa este outline [pega outline] y esta checklist [pega checklist]. Rellena la plantilla adjunta manteniendo paleta Black/Red/Grey, tipografías Matter/Messina (fallback Verdana/Georgia), bordes 0. Datos del deal: [datos]. Devuélveme: (1) bullets finales por slide, (2) tabla de highlights, (3) texto del disclaimer, (4) instrucciones para actualizar el PPTX adjunto.
    ```
 3) Si no puedes adjuntar el PPTX, pide salida en Markdown estructurado por slide + tabla de highlights; luego copia/pega manualmente en tu presentación.
 4) Para minimizar tokens:
@@ -70,7 +70,7 @@ Objetivo: dar suficiente contexto sin sobrecargar tokens.
 1) Recolecta insumos con `references/datos-requeridos.md` (marca `[pendiente]` lo que falte).  
 2) Genera/abre `assets/teaser-template.pptx`.  
 3) Completa slides siguiendo `references/outline.md` u `outline-en.md`; coloca gráficos de `assets/charts/` mientras llegan datos reales.  
-4) Ajusta colores/tipografía si hay brand kit; si no, conserva la paleta base.  
+4) Si es TERAS, NO cambies la paleta ni las tipografías; si es otro brand, documenta paleta/tipografía requerida antes de modificar.  
 5) Exporta PDF y realiza QA visual (espaciado, etiquetas, fuentes, disclaimer).  
 6) Si necesitas variantes (ES/EN), duplica slides y traduce microcopy manteniendo métricas intactas.
 

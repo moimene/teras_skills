@@ -1,17 +1,17 @@
 ---
 name: presentaciones-ejecutivas-inmobiliario
-description: "Generar presentaciones/teasers ejecutivos para oportunidades de inversión inmobiliaria (oficinas, living, logístico, hotelero). Úsalo al crear decks tipo investment memo o executive summary en PPT/PDF/Canva, que incluyan narrativa de inversión, KPIs financieros, market update y comparables, siguiendo una plantilla estilo Bolivia."
+description: "Generar presentaciones/teasers ejecutivos para oportunidades de inversión inmobiliaria (oficinas, living, logístico, hotelero). Úsalo al crear decks tipo investment memo o executive summary en PPT/PDF/Canva, con narrativa de inversión, KPIs, market update y comparables. Por defecto aplica estilo TERAS (Black/Red/Grey) y la estructura compacta de 5 slides."
 ---
 
 # Presentaciones Ejecutivas Inmobiliario
 
 ## Overview
-Crear de forma consistente teasers ejecutivos de inversión inmobiliaria siguiendo el modelo Bolivia (5 slides compactas: portada, resumen ejecutivo, market update, comparable, contacto). Incluye narrativa, tablas de KPIs, gráficos sencillos y disclaimer listo para imprimir en PDF o presentar en PPT/Canva.
+Crear de forma consistente teasers ejecutivos de inversión inmobiliaria siguiendo la estructura compacta de 5 slides (portada, resumen ejecutivo, market update, comparable, contacto). Incluye narrativa, tablas de KPIs, gráficos sencillos y disclaimer listo para imprimir en PDF o presentar en PPT/Canva. **Modo TERAS**: aplica paleta Black/Red/Grey y tipografías Matter / Messina Serif (fallback Verdana/Georgia) según Brand Manual v1.0.
 
 ## Quick start
 - Recolecta datos clave con `references/datos-requeridos.md`.
 - Usa el flujo `references/outline.md` (ES) o `references/outline-en.md` (EN) y el asset visual `assets/modelo-bolivia.pdf` como guía de look & feel.
-- Genera deck editable con `scripts/build_template.py` (crea `assets/teaser-template.pptx`) y reemplaza placeholders; exporta PDF.
+- Genera deck editable con `scripts/build_template.py` (crea `assets/teaser-template.pptx`) y reemplaza placeholders; exporta PDF. La plantilla sale en paleta TERAS y bordes 0.
 
 ## Workflow
 ### 1) Insumos
@@ -35,10 +35,12 @@ Crear de forma consistente teasers ejecutivos de inversión inmobiliaria siguien
 - Disclaimer legal en la última slide; confirma confidencialidad en portada y pie.
 - Exporta y revisa PDF renderizado (fuentes, cortes, superposiciones).
 
-## Estilo visual
-- Paleta base tomada del modelo: fondo azul marino/gris (#1f2a38 aprox), acento naranja (#e97500), fondos blancos en interior.
-- Tipografía: sans geométrica limpia (Montserrat, Manrope o equivalente); peso medio para títulos, regular para cuerpo.
-- Iconos simples, líneas finas; evita sombras pesadas. Usa grid de 12 col con márgenes generosos.
+## Estilo visual (Brand TERAS)
+- Paleta obligatoria: Black `#000000`, Red `#EA3348`, Grey `#C6C9CC` (fondos claros). Secundarios: greys `#6F7173`, `#F7F7F7`, `#EBEBEB`, `#D5D7D1`. No usar otros colores.
+- Tipografía: Titulares **Matter** (Regular, fallback Verdana); cuerpo **Messina Serif** (Regular, fallback Georgia). No usar bold/ligth; jerarquía solo con tamaño.
+- Bordes: radio 0; estética técnica y austera.
+- Gráficos: líneas finas, acento Red para series clave, textos en Black/Muted. Fondos blancos/grises; evitar sombras y degradados.
+- Si el proyecto **no** es TERAS y requiere otro brand, documenta la paleta solicitada antes de cambiar colores.
 
 ## Recursos incluidos
 - `references/outline.md` y `references/outline-en.md`: storyboard slide a slide (ES/EN) con campos a rellenar y variantes opcionales.
